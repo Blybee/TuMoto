@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { theme } from '@tumoto/types';
 import { formatCurrency } from '@tumoto/utils';
+import { Circle } from 'lucide-react-native';
 
 interface Trip {
     id: string;
@@ -24,9 +25,9 @@ export default function HistoryScreen() {
         <TouchableOpacity style={styles.tripCard}>
             <View style={styles.tripLeft}>
                 <View style={styles.routeIndicator}>
-                    <View style={styles.originDot} />
+                    <Circle color={theme.colors.primary} fill={theme.colors.primary} size={10} />
                     <View style={styles.routeLine} />
-                    <View style={styles.destDot} />
+                    <Circle color={theme.colors.error} fill={theme.colors.error} size={10} />
                 </View>
                 <View style={styles.tripInfo}>
                     <Text style={styles.tripOrigin}>{item.origin}</Text>
@@ -36,9 +37,6 @@ export default function HistoryScreen() {
             <View style={styles.tripRight}>
                 <Text style={styles.tripPrice}>{formatCurrency(item.price)}</Text>
                 <Text style={styles.tripDate}>{item.date}</Text>
-                {item.rating && (
-                    <Text style={styles.tripRating}>{'⭐'.repeat(item.rating)}</Text>
-                )}
             </View>
         </TouchableOpacity>
     );
@@ -120,23 +118,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginRight: theme.spacing.sm,
     },
-    originDot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: theme.colors.primary,
-    },
     routeLine: {
         width: 2,
         flex: 1,
         backgroundColor: theme.colors.border,
         marginVertical: 2,
-    },
-    destDot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: theme.colors.error,
     },
     tripInfo: {
         flex: 1,
@@ -164,9 +150,5 @@ const styles = StyleSheet.create({
         color: theme.colors.textMuted,
         fontSize: 11,
         marginTop: 4,
-    },
-    tripRating: {
-        fontSize: 10,
-        marginTop: 2,
     },
 });

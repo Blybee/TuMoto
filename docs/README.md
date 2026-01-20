@@ -100,9 +100,10 @@
 | **Framework** | React Native | 0.76+ |
 | **Plataforma** | Expo (Prebuild) | SDK 52+ |
 | **Lenguaje** | TypeScript | 5.x |
-| **Navegación** | React Navigation | 7.x |
+| **Navegación** | Expo Router | 4.x |
 | **Estado Global** | Zustand | 5.x |
 | **Mapas** | react-native-maps | 1.x |
+| **Iconografía** | lucide-react-native | 0.x |
 | **Geo Background** | react-native-background-geolocation | Commercial |
 | **Motor JS** | Hermes | Habilitado |
 
@@ -121,10 +122,12 @@
 
 | Categoría | Tecnología |
 |-----------|------------|
-| **Framework** | Next.js 15 (App Router) |
+| **Framework** | Vite + React |
 | **Styling** | Tailwind CSS |
+| **Iconografía** | lucide-react |
 | **Estado** | TanStack Query |
-| **Auth** | Firebase Admin SDK |
+| **Routing** | react-router-dom |
+| **Auth** | Firebase SDK |
 
 ---
 
@@ -160,6 +163,21 @@
 | **Medio** | `#15261B` | Tarjetas, contenedores, inputs |
 | **Base** | `#0A1A0F` | Fondo general |
 | **Secundario** | `#B0B0B0` | Etiquetas, textos legales |
+
+### Iconografía
+
+> **⚠️ IMPORTANTE:** No se permite el uso de emojis en la interfaz de usuario. Todos los iconos deben usar la librería **Lucide**.
+
+| Plataforma | Librería | Importación |
+|------------|----------|-------------|
+| **Web Admin** | `lucide-react` | `import { Icon } from 'lucide-react'` |
+| **Mobile Apps** | `lucide-react-native` | `import { Icon } from 'lucide-react-native'` |
+
+**Ejemplos de iconos comunes:**
+- Navegación: `Map`, `Home`, `User`, `History`, `Wallet`
+- Acciones: `Check`, `X`, `Pencil`, `Download`, `LogOut`
+- Estado: `Circle`, `CheckCircle`, `AlertCircle`, `Loader2`
+- Transporte: `Bike`, `MapPin`, `Navigation`
 
 ### Pantallas Diseñadas (v1)
 

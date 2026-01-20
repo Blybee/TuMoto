@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Mail, Lock, Loader2 } from 'lucide-react';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -31,36 +32,49 @@ export default function Login() {
                         <label className="block text-sm font-medium text-gray-400 mb-2">
                             Correo electrónico
                         </label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="input"
-                            placeholder="admin@tumoto.pe"
-                            required
-                        />
+                        <div className="relative">
+                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                            <input
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="input pl-10"
+                                placeholder="admin@tumoto.pe"
+                                required
+                            />
+                        </div>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-gray-400 mb-2">
                             Contraseña
                         </label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="input"
-                            placeholder="••••••••"
-                            required
-                        />
+                        <div className="relative">
+                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                            <input
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="input pl-10"
+                                placeholder="••••••••"
+                                required
+                            />
+                        </div>
                     </div>
 
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
-                        {isLoading ? 'Ingresando...' : 'Iniciar Sesión'}
+                        {isLoading ? (
+                            <>
+                                <Loader2 className="w-5 h-5 animate-spin" />
+                                Ingresando...
+                            </>
+                        ) : (
+                            'Iniciar Sesión'
+                        )}
                     </button>
                 </form>
 

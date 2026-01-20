@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { theme } from '@tumoto/types';
+import { Map, History, Wallet, User } from 'lucide-react-native';
 
 export default function AppLayout() {
     return (
@@ -27,7 +28,7 @@ export default function AppLayout() {
                 name="map"
                 options={{
                     title: 'Mapa',
-                    tabBarIcon: ({ color }) => <TabIcon icon="📍" color={color} />,
+                    tabBarIcon: ({ color, size }) => <Map color={color} size={size} />,
                     headerShown: false,
                 }}
             />
@@ -35,31 +36,23 @@ export default function AppLayout() {
                 name="history"
                 options={{
                     title: 'Historial',
-                    tabBarIcon: ({ color }) => <TabIcon icon="📜" color={color} />,
+                    tabBarIcon: ({ color, size }) => <History color={color} size={size} />,
                 }}
             />
             <Tabs.Screen
                 name="earnings"
                 options={{
                     title: 'Ganancias',
-                    tabBarIcon: ({ color }) => <TabIcon icon="💰" color={color} />,
+                    tabBarIcon: ({ color, size }) => <Wallet color={color} size={size} />,
                 }}
             />
             <Tabs.Screen
                 name="profile"
                 options={{
                     title: 'Perfil',
-                    tabBarIcon: ({ color }) => <TabIcon icon="👤" color={color} />,
+                    tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
                 }}
             />
         </Tabs>
-    );
-}
-
-function TabIcon({ icon, color }: { icon: string; color: string }) {
-    return (
-        <span style={{ fontSize: 24, opacity: color === theme.colors.primary ? 1 : 0.6 }}>
-            {icon}
-        </span>
     );
 }

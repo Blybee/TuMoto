@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { theme } from '@tumoto/types';
+import { User, Phone, Bike, Palette, FileText, ShieldCheck, CreditCard, Pencil, FileUp, HelpCircle, LogOut, CheckCircle } from 'lucide-react-native';
 
 export default function ProfileScreen() {
     const driver = {
@@ -18,18 +19,18 @@ export default function ProfileScreen() {
             {/* Profile Header */}
             <View style={styles.profileHeader}>
                 <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>👤</Text>
+                    <User color={theme.colors.primary} size={48} />
                 </View>
                 <Text style={styles.name}>{driver.name}</Text>
                 <Text style={styles.plate}>{driver.plate}</Text>
                 <View style={styles.ratingContainer}>
-                    <Text style={styles.ratingStar}>⭐</Text>
                     <Text style={styles.ratingValue}>{driver.rating}</Text>
-                    <Text style={styles.ratingTrips}>• {driver.totalTrips} viajes</Text>
+                    <Text style={styles.ratingTrips}> · {driver.totalTrips} viajes</Text>
                 </View>
                 {driver.isVerified && (
                     <View style={styles.verifiedBadge}>
-                        <Text style={styles.verifiedText}>✓ Verificado</Text>
+                        <CheckCircle color={theme.colors.success} size={14} />
+                        <Text style={styles.verifiedText}>Verificado</Text>
                     </View>
                 )}
             </View>
@@ -38,37 +39,37 @@ export default function ProfileScreen() {
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Información Personal</Text>
                 <View style={styles.infoCard}>
-                    <InfoRow icon="📞" label="Teléfono" value={driver.phone} />
-                    <InfoRow icon="🏍️" label="Vehículo" value={driver.vehicleModel} />
-                    <InfoRow icon="🎨" label="Color" value={driver.vehicleColor} />
+                    <InfoRow icon={Phone} label="Teléfono" value={driver.phone} />
+                    <InfoRow icon={Bike} label="Vehículo" value={driver.vehicleModel} />
+                    <InfoRow icon={Palette} label="Color" value={driver.vehicleColor} />
                 </View>
             </View>
 
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Documentos</Text>
                 <View style={styles.infoCard}>
-                    <InfoRow icon="🪪" label="Licencia" value="Vigente" status="success" />
-                    <InfoRow icon="📋" label="SOAT" value="Vigente hasta Mar 2026" status="success" />
-                    <InfoRow icon="🆔" label="DNI" value="Verificado" status="success" />
+                    <InfoRow icon={FileText} label="Licencia" value="Vigente" status="success" />
+                    <InfoRow icon={ShieldCheck} label="SOAT" value="Vigente hasta Mar 2026" status="success" />
+                    <InfoRow icon={CreditCard} label="DNI" value="Verificado" status="success" />
                 </View>
             </View>
 
             {/* Actions */}
             <View style={styles.actions}>
                 <TouchableOpacity style={styles.actionButton}>
-                    <Text style={styles.actionIcon}>📝</Text>
+                    <Pencil color={theme.colors.textSecondary} size={20} />
                     <Text style={styles.actionText}>Editar Perfil</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.actionButton}>
-                    <Text style={styles.actionIcon}>📄</Text>
+                    <FileUp color={theme.colors.textSecondary} size={20} />
                     <Text style={styles.actionText}>Actualizar Documentos</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.actionButton}>
-                    <Text style={styles.actionIcon}>❓</Text>
+                    <HelpCircle color={theme.colors.textSecondary} size={20} />
                     <Text style={styles.actionText}>Ayuda</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={[styles.actionButton, styles.logoutButton]}>
-                    <Text style={styles.actionIcon}>🚪</Text>
+                    <LogOut color={theme.colors.error} size={20} />
                     <Text style={styles.logoutText}>Cerrar Sesión</Text>
                 </TouchableOpacity>
             </View>
@@ -76,10 +77,10 @@ export default function ProfileScreen() {
     );
 }
 
-function InfoRow({ icon, label, value, status }: { icon: string; label: string; value: string; status?: 'success' | 'warning' | 'error' }) {
+function InfoRow({ icon: Icon, label, value, status }: { icon: typeof Phone; label: string; value: string; status?: 'success' | 'warning' | 'error' }) {
     return (
         <View style={infoRowStyles.row}>
-            <Text style={infoRowStyles.icon}>{icon}</Text>
+            <Icon color={theme.colors.textSecondary} size={18} />
             <Text style={infoRowStyles.label}>{label}</Text>
             <Text style={[
                 infoRowStyles.value,
@@ -100,10 +101,7 @@ const infoRowStyles = StyleSheet.create({
         paddingVertical: theme.spacing.sm,
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
-    },
-    icon: {
-        fontSize: 18,
-        marginRight: theme.spacing.sm,
+        gap: 8,
     },
     label: {
         color: theme.colors.textSecondary,
@@ -147,9 +145,6 @@ const styles = StyleSheet.create({
         borderWidth: 3,
         borderColor: theme.colors.primary,
     },
-    avatarText: {
-        fontSize: 48,
-    },
     name: {
         color: theme.colors.textPrimary,
         fontSize: 24,
@@ -167,26 +162,24 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: theme.spacing.sm,
     },
-    ratingStar: {
-        fontSize: 16,
-    },
     ratingValue: {
         color: theme.colors.textPrimary,
         fontSize: 16,
         fontWeight: 'bold',
-        marginLeft: 4,
     },
     ratingTrips: {
         color: theme.colors.textSecondary,
         fontSize: 14,
-        marginLeft: 8,
     },
     verifiedBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
         backgroundColor: `${theme.colors.success}20`,
         paddingHorizontal: theme.spacing.md,
         paddingVertical: theme.spacing.xs,
         borderRadius: theme.borderRadius.full,
         marginTop: theme.spacing.md,
+        gap: 6,
     },
     verifiedText: {
         color: theme.colors.success,
@@ -223,10 +216,7 @@ const styles = StyleSheet.create({
         marginBottom: theme.spacing.sm,
         borderWidth: 1,
         borderColor: theme.colors.border,
-    },
-    actionIcon: {
-        fontSize: 20,
-        marginRight: theme.spacing.md,
+        gap: 12,
     },
     actionText: {
         color: theme.colors.textPrimary,

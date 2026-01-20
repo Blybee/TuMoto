@@ -2,24 +2,25 @@ import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { theme } from '@tumoto/types';
+import { User, FileText, ShieldCheck, CreditCard, Camera, Check, Info } from 'lucide-react-native';
 
 type DocumentType = 'profile' | 'license' | 'soat' | 'dni_front' | 'dni_back';
 
 interface DocumentItem {
     type: DocumentType;
     label: string;
-    icon: string;
+    icon: typeof User;
     uploaded: boolean;
 }
 
 export default function VerificationScreen() {
     const router = useRouter();
     const [documents, setDocuments] = useState<DocumentItem[]>([
-        { type: 'profile', label: 'Foto de Perfil', icon: '👤', uploaded: false },
-        { type: 'license', label: 'Licencia de Conducir', icon: '🪪', uploaded: false },
-        { type: 'soat', label: 'SOAT Vigente', icon: '📋', uploaded: false },
-        { type: 'dni_front', label: 'DNI (Anverso)', icon: '🪪', uploaded: false },
-        { type: 'dni_back', label: 'DNI (Reverso)', icon: '🪪', uploaded: false },
+        { type: 'profile', label: 'Foto de Perfil', icon: User, uploaded: false },
+        { type: 'license', label: 'Licencia de Conducir', icon: FileText, uploaded: false },
+        { type: 'soat', label: 'SOAT Vigente', icon: ShieldCheck, uploaded: false },
+        { type: 'dni_front', label: 'DNI (Anverso)', icon: CreditCard, uploaded: false },
+        { type: 'dni_back', label: 'DNI (Reverso)', icon: CreditCard, uploaded: false },
     ]);
 
     const handleUpload = (type: DocumentType) => {
@@ -56,20 +57,20 @@ export default function VerificationScreen() {
                         onPress={() => handleUpload(doc.type)}
                     >
                         <View style={styles.documentIcon}>
-                            <Text style={styles.documentIconText}>{doc.icon}</Text>
+                            <doc.icon color={theme.colors.textSecondary} size={24} />
                         </View>
                         <View style={styles.documentInfo}>
                             <Text style={styles.documentLabel}>{doc.label}</Text>
                             <Text style={[styles.documentStatus, doc.uploaded && styles.documentStatusUploaded]}>
-                                {doc.uploaded ? '✓ Subido' : 'Toca para subir'}
+                                {doc.uploaded ? 'Subido' : 'Toca para subir'}
                             </Text>
                         </View>
                         {doc.uploaded ? (
                             <View style={styles.checkmark}>
-                                <Text style={styles.checkmarkText}>✓</Text>
+                                <Check color="white" size={16} />
                             </View>
                         ) : (
-                            <Text style={styles.uploadIcon}>📷</Text>
+                            <Camera color={theme.colors.textSecondary} size={24} />
                         )}
                     </TouchableOpacity>
                 ))}
@@ -77,7 +78,7 @@ export default function VerificationScreen() {
 
             {/* Info Box */}
             <View style={styles.infoBox}>
-                <Text style={styles.infoIcon}>ℹ️</Text>
+                <Info color={theme.colors.info} size={20} />
                 <Text style={styles.infoText}>
                     Tus documentos serán revisados en un plazo de 24-48 horas. Te notificaremos cuando tu cuenta esté verificada.
                 </Text>
@@ -143,9 +144,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    documentIconText: {
-        fontSize: 24,
-    },
     documentInfo: {
         flex: 1,
         marginLeft: theme.spacing.md,
@@ -163,9 +161,6 @@ const styles = StyleSheet.create({
     documentStatusUploaded: {
         color: theme.colors.success,
     },
-    uploadIcon: {
-        fontSize: 24,
-    },
     checkmark: {
         width: 28,
         height: 28,
@@ -174,20 +169,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    checkmarkText: {
-        color: 'white',
-        fontWeight: 'bold',
-    },
     infoBox: {
         flexDirection: 'row',
         backgroundColor: theme.colors.surface,
         borderRadius: theme.borderRadius.lg,
         padding: theme.spacing.md,
         marginBottom: theme.spacing.xl,
-    },
-    infoIcon: {
-        fontSize: 20,
-        marginRight: theme.spacing.sm,
+        gap: 12,
     },
     infoText: {
         flex: 1,

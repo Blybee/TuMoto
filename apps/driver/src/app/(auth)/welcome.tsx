@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { theme } from '@tumoto/types';
+import { ArrowRight } from 'lucide-react-native';
 
 export default function WelcomeScreen() {
     const router = useRouter();
@@ -31,6 +32,7 @@ export default function WelcomeScreen() {
                     onPress={() => router.push('/(auth)/login')}
                 >
                     <Text style={styles.primaryButtonText}>Comenzar</Text>
+                    <ArrowRight color={theme.colors.background} size={20} />
                 </TouchableOpacity>
 
                 <Text style={styles.termsText}>
@@ -102,6 +104,9 @@ const styles = StyleSheet.create({
         paddingVertical: theme.spacing.md,
         borderRadius: theme.borderRadius.lg,
         alignItems: 'center',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 8,
     },
     primaryButtonText: {
         color: theme.colors.background,

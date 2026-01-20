@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { theme } from '@tumoto/types';
+import { User, Home, Briefcase, Bell, Lock, HelpCircle, LogOut, ChevronRight } from 'lucide-react-native';
 
 export default function ProfileScreen() {
     const passenger = {
@@ -13,7 +14,7 @@ export default function ProfileScreen() {
             {/* Profile Header */}
             <View style={styles.profileHeader}>
                 <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>👤</Text>
+                    <User color={theme.colors.primary} size={40} />
                 </View>
                 <Text style={styles.name}>{passenger.name}</Text>
                 <Text style={styles.phone}>{passenger.phone}</Text>
@@ -25,20 +26,20 @@ export default function ProfileScreen() {
                 <Text style={styles.sectionTitle}>Lugares guardados</Text>
                 <View style={styles.card}>
                     <TouchableOpacity style={styles.placeItem}>
-                        <Text style={styles.placeIcon}>🏠</Text>
+                        <Home color={theme.colors.textSecondary} size={24} />
                         <View style={styles.placeInfo}>
                             <Text style={styles.placeLabel}>Casa</Text>
                             <Text style={styles.placeAddress}>Toca para agregar</Text>
                         </View>
-                        <Text style={styles.chevron}>›</Text>
+                        <ChevronRight color={theme.colors.textMuted} size={20} />
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.placeItem}>
-                        <Text style={styles.placeIcon}>💼</Text>
+                        <Briefcase color={theme.colors.textSecondary} size={24} />
                         <View style={styles.placeInfo}>
                             <Text style={styles.placeLabel}>Trabajo</Text>
                             <Text style={styles.placeAddress}>Toca para agregar</Text>
                         </View>
-                        <Text style={styles.chevron}>›</Text>
+                        <ChevronRight color={theme.colors.textMuted} size={20} />
                     </TouchableOpacity>
                 </View>
             </View>
@@ -48,25 +49,26 @@ export default function ProfileScreen() {
                 <Text style={styles.sectionTitle}>Configuración</Text>
                 <View style={styles.card}>
                     <TouchableOpacity style={styles.menuItem}>
-                        <Text style={styles.menuIcon}>🔔</Text>
+                        <Bell color={theme.colors.textSecondary} size={20} />
                         <Text style={styles.menuLabel}>Notificaciones</Text>
-                        <Text style={styles.chevron}>›</Text>
+                        <ChevronRight color={theme.colors.textMuted} size={20} />
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.menuItem}>
-                        <Text style={styles.menuIcon}>🔒</Text>
+                        <Lock color={theme.colors.textSecondary} size={20} />
                         <Text style={styles.menuLabel}>Privacidad</Text>
-                        <Text style={styles.chevron}>›</Text>
+                        <ChevronRight color={theme.colors.textMuted} size={20} />
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.menuItem}>
-                        <Text style={styles.menuIcon}>❓</Text>
+                        <HelpCircle color={theme.colors.textSecondary} size={20} />
                         <Text style={styles.menuLabel}>Ayuda</Text>
-                        <Text style={styles.chevron}>›</Text>
+                        <ChevronRight color={theme.colors.textMuted} size={20} />
                     </TouchableOpacity>
                 </View>
             </View>
 
             {/* Logout */}
             <TouchableOpacity style={styles.logoutButton}>
+                <LogOut color={theme.colors.error} size={20} />
                 <Text style={styles.logoutText}>Cerrar sesión</Text>
             </TouchableOpacity>
         </ScrollView>
@@ -94,9 +96,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         borderWidth: 3,
         borderColor: theme.colors.primary,
-    },
-    avatarText: {
-        fontSize: 40,
     },
     name: {
         color: theme.colors.textPrimary,
@@ -138,10 +137,7 @@ const styles = StyleSheet.create({
         padding: theme.spacing.md,
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
-    },
-    placeIcon: {
-        fontSize: 24,
-        marginRight: theme.spacing.md,
+        gap: 12,
     },
     placeInfo: {
         flex: 1,
@@ -156,20 +152,13 @@ const styles = StyleSheet.create({
         fontSize: 13,
         marginTop: 2,
     },
-    chevron: {
-        color: theme.colors.textMuted,
-        fontSize: 24,
-    },
     menuItem: {
         flexDirection: 'row',
         alignItems: 'center',
         padding: theme.spacing.md,
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
-    },
-    menuIcon: {
-        fontSize: 20,
-        marginRight: theme.spacing.md,
+        gap: 12,
     },
     menuLabel: {
         flex: 1,
@@ -184,6 +173,9 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: theme.colors.error,
         marginTop: theme.spacing.md,
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 8,
     },
     logoutText: {
         color: theme.colors.error,

@@ -1,12 +1,13 @@
-import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { theme } from '@tumoto/types';
+import { MapPin, Home, Briefcase, Star, Clock } from 'lucide-react-native';
 
 export default function HomeScreen() {
     return (
         <View style={styles.container}>
             {/* Map Placeholder */}
             <View style={styles.mapPlaceholder}>
-                <Text style={styles.mapText}>🗺️</Text>
+                <MapPin color={theme.colors.primary} size={64} />
                 <Text style={styles.mapLabel}>Tu ubicación</Text>
             </View>
 
@@ -16,7 +17,7 @@ export default function HomeScreen() {
 
                 {/* Destination Input */}
                 <TouchableOpacity style={styles.destinationInput}>
-                    <Text style={styles.destinationIcon}>📍</Text>
+                    <MapPin color={theme.colors.textMuted} size={20} />
                     <Text style={styles.destinationPlaceholder}>Ingresa tu destino</Text>
                 </TouchableOpacity>
 
@@ -24,19 +25,19 @@ export default function HomeScreen() {
                 <View style={styles.quickDestinations}>
                     <TouchableOpacity style={styles.quickItem}>
                         <View style={styles.quickIcon}>
-                            <Text>🏠</Text>
+                            <Home color={theme.colors.textSecondary} size={20} />
                         </View>
                         <Text style={styles.quickLabel}>Casa</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.quickItem}>
                         <View style={styles.quickIcon}>
-                            <Text>💼</Text>
+                            <Briefcase color={theme.colors.textSecondary} size={20} />
                         </View>
                         <Text style={styles.quickLabel}>Trabajo</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={styles.quickItem}>
                         <View style={styles.quickIcon}>
-                            <Text>⭐</Text>
+                            <Star color={theme.colors.textSecondary} size={20} />
                         </View>
                         <Text style={styles.quickLabel}>Favoritos</Text>
                     </TouchableOpacity>
@@ -47,7 +48,7 @@ export default function HomeScreen() {
                     <Text style={styles.recentTitle}>Destinos recientes</Text>
                     {['La Cachina, Cercado de Lima', 'Miraflores Centro', 'Jockey Plaza'].map((dest, i) => (
                         <TouchableOpacity key={i} style={styles.recentItem}>
-                            <Text style={styles.recentIcon}>🕐</Text>
+                            <Clock color={theme.colors.textMuted} size={16} />
                             <Text style={styles.recentText}>{dest}</Text>
                         </TouchableOpacity>
                     ))}
@@ -68,13 +69,10 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    mapText: {
-        fontSize: 64,
-        marginBottom: theme.spacing.md,
-    },
     mapLabel: {
         fontSize: 18,
         color: theme.colors.textSecondary,
+        marginTop: theme.spacing.md,
     },
     bookingPanel: {
         position: 'absolute',
@@ -100,10 +98,7 @@ const styles = StyleSheet.create({
         padding: theme.spacing.md,
         borderWidth: 1,
         borderColor: theme.colors.border,
-    },
-    destinationIcon: {
-        fontSize: 20,
-        marginRight: theme.spacing.sm,
+        gap: 8,
     },
     destinationPlaceholder: {
         color: theme.colors.textMuted,
@@ -151,10 +146,7 @@ const styles = StyleSheet.create({
         paddingVertical: theme.spacing.sm,
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
-    },
-    recentIcon: {
-        fontSize: 16,
-        marginRight: theme.spacing.sm,
+        gap: 8,
     },
     recentText: {
         color: theme.colors.textPrimary,

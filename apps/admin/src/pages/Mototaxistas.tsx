@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Search, User, Phone, ToggleLeft, ToggleRight } from 'lucide-react';
 
 interface Driver {
     id: string;
@@ -49,13 +50,16 @@ export default function Mototaxistas() {
 
             {/* Filters */}
             <div className="flex flex-wrap gap-4 items-center">
-                <input
-                    type="text"
-                    placeholder="Buscar por nombre o placa..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="input max-w-xs"
-                />
+                <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input
+                        type="text"
+                        placeholder="Buscar por nombre o placa..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="input pl-10 max-w-xs"
+                    />
+                </div>
                 <div className="flex gap-2">
                     {[
                         { value: 'all', label: 'Todos' },
@@ -96,9 +100,7 @@ export default function Mototaxistas() {
                                 <td className="px-6 py-4">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 bg-tumoto-surface-light rounded-full flex items-center justify-center">
-                                            <span className="text-tumoto-primary font-semibold">
-                                                {driver.name.charAt(0)}
-                                            </span>
+                                            <User className="w-5 h-5 text-tumoto-primary" />
                                         </div>
                                         <span className="text-white font-medium">{driver.name}</span>
                                     </div>
@@ -106,7 +108,11 @@ export default function Mototaxistas() {
                                 <td className="px-6 py-4">
                                     <span className="text-tumoto-primary font-mono">{driver.plate}</span>
                                 </td>
-                                <td className="px-6 py-4 text-gray-400">{driver.phone}</td>
+                                <td className="px-6 py-4">
+                                    <span className="text-gray-400 flex items-center gap-1">
+                                        <Phone className="w-3 h-3" /> {driver.phone}
+                                    </span>
+                                </td>
                                 <td className="px-6 py-4">
                                     {driver.pendingCommission > 0 ? (
                                         <span className="text-red-400 font-medium">S/ {driver.pendingCommission.toFixed(2)}</span>
@@ -118,13 +124,13 @@ export default function Mototaxistas() {
                                 <td className="px-6 py-4 text-center">
                                     <button
                                         onClick={() => toggleDriver(driver.id)}
-                                        className={`relative w-14 h-7 rounded-full transition-colors ${driver.isEnabled ? 'bg-tumoto-primary' : 'bg-gray-600'
-                                            }`}
+                                        className="inline-flex items-center"
                                     >
-                                        <span
-                                            className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-transform ${driver.isEnabled ? 'left-8' : 'left-1'
-                                                }`}
-                                        />
+                                        {driver.isEnabled ? (
+                                            <ToggleRight className="w-10 h-10 text-tumoto-primary" />
+                                        ) : (
+                                            <ToggleLeft className="w-10 h-10 text-gray-500" />
+                                        )}
                                     </button>
                                 </td>
                             </tr>

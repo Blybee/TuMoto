@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { theme } from '@tumoto/types';
 import { formatCurrency } from '@tumoto/utils';
+import { Circle, Bike } from 'lucide-react-native';
 
 interface Trip {
     id: string;
@@ -26,17 +27,18 @@ export default function HistoryScreen() {
             </View>
             <View style={styles.tripRoute}>
                 <View style={styles.routeRow}>
-                    <View style={[styles.routeDot, styles.originDot]} />
+                    <Circle color={theme.colors.primary} fill={theme.colors.primary} size={10} />
                     <Text style={styles.routeText}>{item.origin}</Text>
                 </View>
                 <View style={styles.routeLine} />
                 <View style={styles.routeRow}>
-                    <View style={[styles.routeDot, styles.destDot]} />
+                    <Circle color={theme.colors.error} fill={theme.colors.error} size={10} />
                     <Text style={styles.routeText}>{item.destination}</Text>
                 </View>
             </View>
             <View style={styles.tripFooter}>
-                <Text style={styles.driverName}>🏍️ {item.driverName}</Text>
+                <Bike color={theme.colors.textSecondary} size={14} />
+                <Text style={styles.driverName}>{item.driverName}</Text>
             </View>
         </TouchableOpacity>
     );
@@ -51,7 +53,7 @@ export default function HistoryScreen() {
                 showsVerticalScrollIndicator={false}
                 ListEmptyComponent={
                     <View style={styles.emptyState}>
-                        <Text style={styles.emptyIcon}>🏍️</Text>
+                        <Bike color={theme.colors.textMuted} size={64} />
                         <Text style={styles.emptyText}>Aún no tienes viajes</Text>
                     </View>
                 }
@@ -96,18 +98,7 @@ const styles = StyleSheet.create({
     routeRow: {
         flexDirection: 'row',
         alignItems: 'center',
-    },
-    routeDot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        marginRight: theme.spacing.sm,
-    },
-    originDot: {
-        backgroundColor: theme.colors.primary,
-    },
-    destDot: {
-        backgroundColor: theme.colors.error,
+        gap: 8,
     },
     routeLine: {
         width: 2,
@@ -121,10 +112,13 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     tripFooter: {
+        flexDirection: 'row',
+        alignItems: 'center',
         borderTopWidth: 1,
         borderTopColor: theme.colors.border,
         paddingTop: theme.spacing.sm,
         marginTop: theme.spacing.sm,
+        gap: 6,
     },
     driverName: {
         color: theme.colors.textSecondary,
@@ -134,12 +128,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingVertical: theme.spacing.xxl,
     },
-    emptyIcon: {
-        fontSize: 64,
-        marginBottom: theme.spacing.md,
-    },
     emptyText: {
         color: theme.colors.textSecondary,
         fontSize: 16,
+        marginTop: theme.spacing.md,
     },
 });

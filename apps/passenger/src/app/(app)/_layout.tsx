@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 import { theme } from '@tumoto/types';
-import { Text } from 'react-native';
+import { Home, History, User } from 'lucide-react-native';
 
 export default function AppLayout() {
     return (
@@ -28,7 +28,7 @@ export default function AppLayout() {
                 name="home"
                 options={{
                     title: 'Inicio',
-                    tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>🏠</Text>,
+                    tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
                     headerShown: false,
                 }}
             />
@@ -36,14 +36,14 @@ export default function AppLayout() {
                 name="history"
                 options={{
                     title: 'Viajes',
-                    tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>📜</Text>,
+                    tabBarIcon: ({ color, size }) => <History color={color} size={size} />,
                 }}
             />
             <Tabs.Screen
                 name="profile"
                 options={{
                     title: 'Perfil',
-                    tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>👤</Text>,
+                    tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
                 }}
             />
         </Tabs>

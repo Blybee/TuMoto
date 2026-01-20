@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { theme } from '@tumoto/types';
 import { formatCurrency } from '@tumoto/utils';
+import { Lightbulb, Check, X } from 'lucide-react-native';
 
 export default function EarningsScreen() {
     const todayStats = {
@@ -37,22 +38,32 @@ export default function EarningsScreen() {
             {/* Commission Info */}
             <View style={styles.commissionCard}>
                 <View style={styles.commissionHeader}>
-                    <Text style={styles.commissionTitle}>💡 Sistema de Comisiones</Text>
+                    <Lightbulb color={theme.colors.warning} size={20} />
+                    <Text style={styles.commissionTitle}>Sistema de Comisiones</Text>
                 </View>
                 <Text style={styles.commissionText}>
                     Solo pagas comisión en viajes pares (2, 4, 6...). Los viajes impares son 100% tuyos.
                 </Text>
                 <View style={styles.commissionExample}>
                     <View style={styles.exampleItem}>
-                        <Text style={styles.exampleTrip}>Viaje 1 ✓</Text>
+                        <View style={styles.exampleRow}>
+                            <Check color={theme.colors.success} size={14} />
+                            <Text style={styles.exampleTrip}>Viaje 1</Text>
+                        </View>
                         <Text style={styles.exampleFree}>Sin comisión</Text>
                     </View>
                     <View style={styles.exampleItem}>
-                        <Text style={styles.exampleTrip}>Viaje 2</Text>
+                        <View style={styles.exampleRow}>
+                            <X color={theme.colors.warning} size={14} />
+                            <Text style={styles.exampleTrip}>Viaje 2</Text>
+                        </View>
                         <Text style={styles.exampleCharge}>S/ 0.40</Text>
                     </View>
                     <View style={styles.exampleItem}>
-                        <Text style={styles.exampleTrip}>Viaje 3 ✓</Text>
+                        <View style={styles.exampleRow}>
+                            <Check color={theme.colors.success} size={14} />
+                            <Text style={styles.exampleTrip}>Viaje 3</Text>
+                        </View>
                         <Text style={styles.exampleFree}>Sin comisión</Text>
                     </View>
                 </View>
@@ -144,6 +155,9 @@ const styles = StyleSheet.create({
         borderColor: theme.colors.border,
     },
     commissionHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
         marginBottom: theme.spacing.sm,
     },
     commissionTitle: {
@@ -165,7 +179,13 @@ const styles = StyleSheet.create({
     exampleItem: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignItems: 'center',
         paddingVertical: theme.spacing.xs,
+    },
+    exampleRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
     },
     exampleTrip: {
         color: theme.colors.textPrimary,

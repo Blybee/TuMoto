@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, TextInput, KeyboardAvoidingVi
 import { useRouter } from 'expo-router';
 import { theme } from '@tumoto/types';
 import { isValidPlate } from '@tumoto/utils';
+import { User, Phone, CreditCard, Lock, Loader2 } from 'lucide-react-native';
 
 export default function LoginScreen() {
     const router = useRouter();
@@ -56,54 +57,66 @@ export default function LoginScreen() {
                 <View style={styles.form}>
                     <View style={styles.inputGroup}>
                         <Text style={styles.label}>Nombre completo</Text>
-                        <TextInput
-                            style={[styles.input, errors.name && styles.inputError]}
-                            value={name}
-                            onChangeText={setName}
-                            placeholder="Juan Pérez"
-                            placeholderTextColor={theme.colors.textMuted}
-                        />
+                        <View style={[styles.inputWrapper, errors.name && styles.inputError]}>
+                            <User color={theme.colors.textMuted} size={20} />
+                            <TextInput
+                                style={styles.input}
+                                value={name}
+                                onChangeText={setName}
+                                placeholder="Juan Pérez"
+                                placeholderTextColor={theme.colors.textMuted}
+                            />
+                        </View>
                         {errors.name && <Text style={styles.errorText}>{errors.name}</Text>}
                     </View>
 
                     <View style={styles.inputGroup}>
                         <Text style={styles.label}>Número de celular</Text>
-                        <TextInput
-                            style={[styles.input, errors.phone && styles.inputError]}
-                            value={phone}
-                            onChangeText={setPhone}
-                            placeholder="987 654 321"
-                            placeholderTextColor={theme.colors.textMuted}
-                            keyboardType="phone-pad"
-                            maxLength={9}
-                        />
+                        <View style={[styles.inputWrapper, errors.phone && styles.inputError]}>
+                            <Phone color={theme.colors.textMuted} size={20} />
+                            <TextInput
+                                style={styles.input}
+                                value={phone}
+                                onChangeText={setPhone}
+                                placeholder="987 654 321"
+                                placeholderTextColor={theme.colors.textMuted}
+                                keyboardType="phone-pad"
+                                maxLength={9}
+                            />
+                        </View>
                         {errors.phone && <Text style={styles.errorText}>{errors.phone}</Text>}
                     </View>
 
                     <View style={styles.inputGroup}>
                         <Text style={styles.label}>Placa del vehículo</Text>
-                        <TextInput
-                            style={[styles.input, errors.plate && styles.inputError]}
-                            value={plate}
-                            onChangeText={(text) => setPlate(text.toUpperCase())}
-                            placeholder="ABC-123"
-                            placeholderTextColor={theme.colors.textMuted}
-                            autoCapitalize="characters"
-                            maxLength={7}
-                        />
+                        <View style={[styles.inputWrapper, errors.plate && styles.inputError]}>
+                            <CreditCard color={theme.colors.textMuted} size={20} />
+                            <TextInput
+                                style={styles.input}
+                                value={plate}
+                                onChangeText={(text) => setPlate(text.toUpperCase())}
+                                placeholder="ABC-123"
+                                placeholderTextColor={theme.colors.textMuted}
+                                autoCapitalize="characters"
+                                maxLength={7}
+                            />
+                        </View>
                         {errors.plate && <Text style={styles.errorText}>{errors.plate}</Text>}
                     </View>
 
                     <View style={styles.inputGroup}>
                         <Text style={styles.label}>Contraseña</Text>
-                        <TextInput
-                            style={[styles.input, errors.password && styles.inputError]}
-                            value={password}
-                            onChangeText={setPassword}
-                            placeholder="••••••••"
-                            placeholderTextColor={theme.colors.textMuted}
-                            secureTextEntry
-                        />
+                        <View style={[styles.inputWrapper, errors.password && styles.inputError]}>
+                            <Lock color={theme.colors.textMuted} size={20} />
+                            <TextInput
+                                style={styles.input}
+                                value={password}
+                                onChangeText={setPassword}
+                                placeholder="••••••••"
+                                placeholderTextColor={theme.colors.textMuted}
+                                secureTextEntry
+                            />
+                        </View>
                         {errors.password && <Text style={styles.errorText}>{errors.password}</Text>}
                     </View>
                 </View>
@@ -114,9 +127,11 @@ export default function LoginScreen() {
                     onPress={handleSubmit}
                     disabled={isLoading}
                 >
-                    <Text style={styles.submitButtonText}>
-                        {isLoading ? 'Registrando...' : 'Continuar'}
-                    </Text>
+                    {isLoading ? (
+                        <Loader2 color={theme.colors.background} size={24} />
+                    ) : (
+                        <Text style={styles.submitButtonText}>Continuar</Text>
+                    )}
                 </TouchableOpacity>
 
                 <Text style={styles.loginLink}>
@@ -178,12 +193,18 @@ const styles = StyleSheet.create({
         color: theme.colors.textSecondary,
         marginBottom: theme.spacing.sm,
     },
-    input: {
+    inputWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
         backgroundColor: theme.colors.surface,
         borderWidth: 1,
         borderColor: theme.colors.border,
         borderRadius: theme.borderRadius.md,
         paddingHorizontal: theme.spacing.md,
+        gap: 12,
+    },
+    input: {
+        flex: 1,
         paddingVertical: theme.spacing.md,
         fontSize: 16,
         color: theme.colors.textPrimary,

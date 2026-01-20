@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { theme } from '@tumoto/types';
+import { User, Phone, Loader2 } from 'lucide-react-native';
 
 export default function LoginScreen() {
     const router = useRouter();
@@ -40,26 +41,32 @@ export default function LoginScreen() {
                 <View style={styles.form}>
                     <View style={styles.inputGroup}>
                         <Text style={styles.label}>Tu nombre</Text>
-                        <TextInput
-                            style={styles.input}
-                            value={name}
-                            onChangeText={setName}
-                            placeholder="¿Cómo te llamas?"
-                            placeholderTextColor={theme.colors.textMuted}
-                        />
+                        <View style={styles.inputWrapper}>
+                            <User color={theme.colors.textMuted} size={20} />
+                            <TextInput
+                                style={styles.input}
+                                value={name}
+                                onChangeText={setName}
+                                placeholder="¿Cómo te llamas?"
+                                placeholderTextColor={theme.colors.textMuted}
+                            />
+                        </View>
                     </View>
 
                     <View style={styles.inputGroup}>
                         <Text style={styles.label}>Número de celular</Text>
-                        <TextInput
-                            style={styles.input}
-                            value={phone}
-                            onChangeText={setPhone}
-                            placeholder="987 654 321"
-                            placeholderTextColor={theme.colors.textMuted}
-                            keyboardType="phone-pad"
-                            maxLength={9}
-                        />
+                        <View style={styles.inputWrapper}>
+                            <Phone color={theme.colors.textMuted} size={20} />
+                            <TextInput
+                                style={styles.input}
+                                value={phone}
+                                onChangeText={setPhone}
+                                placeholder="987 654 321"
+                                placeholderTextColor={theme.colors.textMuted}
+                                keyboardType="phone-pad"
+                                maxLength={9}
+                            />
+                        </View>
                     </View>
                 </View>
 
@@ -69,9 +76,11 @@ export default function LoginScreen() {
                     onPress={handleSubmit}
                     disabled={isLoading}
                 >
-                    <Text style={styles.submitButtonText}>
-                        {isLoading ? 'Enviando...' : 'Continuar'}
-                    </Text>
+                    {isLoading ? (
+                        <Loader2 color={theme.colors.background} size={24} />
+                    ) : (
+                        <Text style={styles.submitButtonText}>Continuar</Text>
+                    )}
                 </TouchableOpacity>
             </ScrollView>
         </KeyboardAvoidingView>
@@ -129,12 +138,18 @@ const styles = StyleSheet.create({
         color: theme.colors.textSecondary,
         marginBottom: theme.spacing.sm,
     },
-    input: {
+    inputWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
         backgroundColor: theme.colors.surface,
         borderWidth: 1,
         borderColor: theme.colors.border,
         borderRadius: theme.borderRadius.md,
         paddingHorizontal: theme.spacing.md,
+        gap: 12,
+    },
+    input: {
+        flex: 1,
         paddingVertical: theme.spacing.md,
         fontSize: 16,
         color: theme.colors.textPrimary,

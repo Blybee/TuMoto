@@ -33,24 +33,20 @@ Fundación  Auth   Mapas  Pasajero Comisiones Lanzamiento
 
 #### Tareas
 
-- [ ] Crear proyecto Expo con TypeScript
-  ```bash
-  npx create-expo-app@latest TuMotoDriver --template tabs
-  ```
-
-- [ ] Configurar monorepo con pnpm workspaces
+- [x] Crear proyecto Expo con TypeScript (Driver y Passenger)
+- [x] Configurar monorepo con pnpm workspaces
   ```
   apps/driver/          # App React Native (Conductor)
   apps/passenger/       # App React Native (Pasajero)
-  apps/admin/           # Web Admin
+  apps/admin/           # Web Admin (Vite + React)
   packages/firebase/    # Config compartida
-  packages/types/       # TypeScript types
+  packages/types/       # TypeScript types + tema
   packages/utils/       # Utilidades comunes
   ```
 
 - [ ] Configurar ESLint + Prettier
 - [ ] Configurar Husky para pre-commit hooks
-- [ ] Crear archivo `.env.example` con variables necesarias
+- [x] Crear archivo `.env.example` con variables necesarias
 
 #### Entregables
 
@@ -76,7 +72,7 @@ Fundación  Auth   Mapas  Pasajero Comisiones Lanzamiento
   - Cloud Functions
   - Cloud Messaging
 
-- [ ] Configurar reglas de seguridad iniciales
+- [x] Configurar reglas de seguridad iniciales (`firestore.rules`, `database.rules.json`, `storage.rules`)
 
 **Firestore Rules (inicial):**
 ```javascript
@@ -111,7 +107,7 @@ service cloud.firestore {
 }
 ```
 
-- [ ] Crear package `packages/firebase` con configuración compartida
+- [x] Crear package `packages/firebase` con configuración compartida
 
 #### Entregables
 
@@ -128,23 +124,14 @@ service cloud.firestore {
 
 #### Tareas
 
-- [ ] Crear tema global con paleta de colores
-  ```typescript
-  // packages/types/theme.ts
-  export const theme = {
-    colors: {
-      primary: '#00FF66',      // Verde Neón
-      background: '#0A1A0F',   // Negro Profundo
-      surface: '#15261B',      // Gris Verdoso
-      textPrimary: '#FFFFFF',
-      textSecondary: '#B0B0B0',
-      error: '#FF4D4D',
-      success: '#1DB954',
-    },
-    spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 },
-    borderRadius: { sm: 8, md: 12, lg: 16, xl: 24 },
-  };
-  ```
+- [x] Crear tema global con paleta de colores (`packages/types/theme.ts`)
+- [x] Configurar navegación base con Expo Router
+- [x] Implementar estructura FSD en apps
+- [x] Instalar y usar **Lucide Icons**:
+  - `lucide-react` para Web Admin
+  - `lucide-react-native` para apps móviles
+  
+> **IMPORTANTE:** No se permite el uso de emojis en la interfaz. Todos los iconos deben usar la librería Lucide.
 
 - [ ] Crear componentes base (atoms):
   - `Button` (primary, secondary, danger)
@@ -152,9 +139,6 @@ service cloud.firestore {
   - `Card`
   - `Typography` (heading, body, caption)
   - `StatusBadge`
-
-- [ ] Configurar navegación base con React Navigation
-- [ ] Implementar estructura FSD en `apps/driver/src/`
 
 #### Entregables
 

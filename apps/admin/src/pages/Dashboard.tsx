@@ -1,9 +1,17 @@
+import {
+    Bike,
+    MapPin,
+    DollarSign,
+    ClipboardCheck,
+    CheckCircle
+} from 'lucide-react';
+
 export default function Dashboard() {
     const stats = [
-        { label: 'Conductores Activos', value: '156', change: '+12%', icon: '🏍️' },
-        { label: 'Viajes Hoy', value: '1,234', change: '+8%', icon: '📍' },
-        { label: 'Comisiones Hoy', value: 'S/ 456.80', change: '+15%', icon: '💰' },
-        { label: 'Pendientes Verificación', value: '23', change: '-5%', icon: '📋' },
+        { label: 'Conductores Activos', value: '156', change: '+12%', icon: Bike },
+        { label: 'Viajes Hoy', value: '1,234', change: '+8%', icon: MapPin },
+        { label: 'Comisiones Hoy', value: 'S/ 456.80', change: '+15%', icon: DollarSign },
+        { label: 'Pendientes Verificación', value: '23', change: '-5%', icon: ClipboardCheck },
     ];
 
     return (
@@ -26,7 +34,9 @@ export default function Dashboard() {
                                     {stat.change} vs ayer
                                 </p>
                             </div>
-                            <span className="text-3xl">{stat.icon}</span>
+                            <div className="p-3 bg-tumoto-surface-light rounded-xl">
+                                <stat.icon className="w-6 h-6 text-tumoto-primary" />
+                            </div>
                         </div>
                     </div>
                 ))}
@@ -39,7 +49,7 @@ export default function Dashboard() {
                     {[1, 2, 3, 4, 5].map((i) => (
                         <div key={i} className="flex items-center gap-4 py-3 border-b border-tumoto-border last:border-0">
                             <div className="w-10 h-10 bg-tumoto-surface-light rounded-full flex items-center justify-center">
-                                <span className="text-tumoto-primary">🏍️</span>
+                                <CheckCircle className="w-5 h-5 text-tumoto-primary" />
                             </div>
                             <div className="flex-1">
                                 <p className="text-white text-sm">Nuevo conductor verificado</p>

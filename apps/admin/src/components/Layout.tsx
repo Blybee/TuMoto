@@ -1,10 +1,18 @@
 import { Outlet, NavLink } from 'react-router-dom';
+import {
+    LayoutDashboard,
+    ClipboardCheck,
+    Bike,
+    MapPin,
+    LogOut,
+    User
+} from 'lucide-react';
 
 const navItems = [
-    { path: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { path: '/verification', label: 'Verificación', icon: '📋' },
-    { path: '/mototaxistas', label: 'Mototaxistas', icon: '🏍️' },
-    { path: '/zones', label: 'Zonas', icon: '📍' },
+    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { path: '/verification', label: 'Verificación', icon: ClipboardCheck },
+    { path: '/mototaxistas', label: 'Mototaxistas', icon: Bike },
+    { path: '/zones', label: 'Zonas', icon: MapPin },
 ];
 
 export default function Layout() {
@@ -33,7 +41,7 @@ export default function Layout() {
                                 isActive ? 'sidebar-link-active' : 'sidebar-link'
                             }
                         >
-                            <span className="text-xl">{item.icon}</span>
+                            <item.icon className="w-5 h-5" />
                             <span>{item.label}</span>
                         </NavLink>
                     ))}
@@ -43,12 +51,15 @@ export default function Layout() {
                 <div className="border-t border-tumoto-border pt-4 mt-4">
                     <div className="flex items-center gap-3 px-4 py-2">
                         <div className="w-10 h-10 bg-tumoto-surface-light rounded-full flex items-center justify-center">
-                            <span className="text-tumoto-primary font-semibold">A</span>
+                            <User className="w-5 h-5 text-tumoto-primary" />
                         </div>
-                        <div>
+                        <div className="flex-1">
                             <p className="text-sm font-medium text-white">Admin</p>
                             <p className="text-xs text-gray-400">admin@tumoto.pe</p>
                         </div>
+                        <button className="p-2 hover:bg-tumoto-surface-light rounded-lg transition-colors">
+                            <LogOut className="w-4 h-4 text-gray-400" />
+                        </button>
                     </div>
                 </div>
             </aside>

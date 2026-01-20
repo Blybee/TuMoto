@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { User, Phone, Check, X } from 'lucide-react';
 
 export default function Verification() {
     const [filter, setFilter] = useState<'pending' | 'approved' | 'rejected'>('pending');
@@ -41,12 +42,14 @@ export default function Verification() {
                     <div key={driver.id} className="card hover:border-tumoto-primary/30 transition-colors">
                         <div className="flex items-start gap-4">
                             <div className="w-16 h-16 bg-tumoto-surface-light rounded-xl flex items-center justify-center">
-                                <span className="text-2xl">👤</span>
+                                <User className="w-8 h-8 text-gray-400" />
                             </div>
                             <div className="flex-1">
                                 <h3 className="text-white font-semibold">{driver.name}</h3>
                                 <p className="text-tumoto-primary text-sm font-mono">{driver.plate}</p>
-                                <p className="text-gray-400 text-xs mt-1">📞 {driver.phone}</p>
+                                <p className="text-gray-400 text-xs mt-1 flex items-center gap-1">
+                                    <Phone className="w-3 h-3" /> {driver.phone}
+                                </p>
                             </div>
                         </div>
 
@@ -64,11 +67,11 @@ export default function Verification() {
 
                         {/* Actions */}
                         <div className="mt-4 flex gap-2">
-                            <button className="flex-1 btn-primary text-sm py-2">
-                                ✓ Aprobar
+                            <button className="flex-1 btn-primary text-sm py-2 flex items-center justify-center gap-2">
+                                <Check className="w-4 h-4" /> Aprobar
                             </button>
-                            <button className="flex-1 btn-danger text-sm py-2">
-                                ✗ Rechazar
+                            <button className="flex-1 btn-danger text-sm py-2 flex items-center justify-center gap-2">
+                                <X className="w-4 h-4" /> Rechazar
                             </button>
                         </div>
 

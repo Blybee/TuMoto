@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Search, MapPin, Download, Map, Pencil, Check } from 'lucide-react';
 
 interface ColloquialLocation {
     id: string;
@@ -41,13 +42,16 @@ export default function Zones() {
 
             {/* Filters */}
             <div className="flex flex-wrap gap-4 items-center">
-                <input
-                    type="text"
-                    placeholder="Buscar etiqueta..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="input max-w-xs"
-                />
+                <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <input
+                        type="text"
+                        placeholder="Buscar etiqueta..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="input pl-10 max-w-xs"
+                    />
+                </div>
                 <select
                     value={districtFilter}
                     onChange={(e) => setDistrictFilter(e.target.value)}
@@ -59,8 +63,8 @@ export default function Zones() {
                     ))}
                 </select>
                 <div className="flex-1" />
-                <button className="btn-secondary text-sm">
-                    📥 Exportar CSV
+                <button className="btn-secondary text-sm flex items-center gap-2">
+                    <Download className="w-4 h-4" /> Exportar CSV
                 </button>
             </div>
 
@@ -81,7 +85,9 @@ export default function Zones() {
                         {filteredLocations.map((location) => (
                             <tr key={location.id} className="border-t border-tumoto-border hover:bg-tumoto-surface-light/50">
                                 <td className="px-6 py-4">
-                                    <span className="text-white font-medium">📍 {location.label}</span>
+                                    <span className="text-white font-medium flex items-center gap-2">
+                                        <MapPin className="w-4 h-4 text-tumoto-primary" /> {location.label}
+                                    </span>
                                 </td>
                                 <td className="px-6 py-4">
                                     <span className="text-gray-400 font-mono text-sm">
@@ -95,7 +101,7 @@ export default function Zones() {
                                 <td className="px-6 py-4 text-center">
                                     {location.isOfficial ? (
                                         <span className="inline-flex items-center gap-1 px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">
-                                            ✓ Oficial
+                                            <Check className="w-3 h-3" /> Oficial
                                         </span>
                                     ) : (
                                         <span className="inline-flex items-center gap-1 px-2 py-1 bg-gray-500/20 text-gray-400 rounded-full text-xs">
@@ -106,14 +112,14 @@ export default function Zones() {
                                 <td className="px-6 py-4 text-center">
                                     <div className="flex items-center justify-center gap-2">
                                         <button className="p-2 hover:bg-tumoto-surface-light rounded-lg transition-colors" title="Ver en mapa">
-                                            🗺️
+                                            <Map className="w-4 h-4 text-gray-400" />
                                         </button>
                                         <button className="p-2 hover:bg-tumoto-surface-light rounded-lg transition-colors" title="Editar">
-                                            ✏️
+                                            <Pencil className="w-4 h-4 text-gray-400" />
                                         </button>
                                         {!location.isOfficial && (
-                                            <button className="p-2 hover:bg-green-500/20 rounded-lg transition-colors text-green-400" title="Aprobar">
-                                                ✓
+                                            <button className="p-2 hover:bg-green-500/20 rounded-lg transition-colors" title="Aprobar">
+                                                <Check className="w-4 h-4 text-green-400" />
                                             </button>
                                         )}
                                     </div>

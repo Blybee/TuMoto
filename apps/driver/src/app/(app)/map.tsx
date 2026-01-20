@@ -1,12 +1,13 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { theme } from '@tumoto/types';
+import { MapPin, Circle, User, Navigation } from 'lucide-react-native';
 
 export default function MapScreen() {
     return (
         <View style={styles.container}>
             {/* Map Placeholder */}
             <View style={styles.mapPlaceholder}>
-                <Text style={styles.mapText}>🗺️</Text>
+                <MapPin color={theme.colors.primary} size={64} />
                 <Text style={styles.mapLabel}>Mapa de Solicitudes</Text>
                 <Text style={styles.mapSublabel}>react-native-maps será integrado aquí</Text>
             </View>
@@ -14,7 +15,7 @@ export default function MapScreen() {
             {/* Status Toggle */}
             <View style={styles.statusBar}>
                 <View style={styles.statusIndicator}>
-                    <View style={styles.statusDot} />
+                    <Circle color={theme.colors.success} fill={theme.colors.success} size={10} />
                     <Text style={styles.statusText}>Conectado</Text>
                 </View>
                 <TouchableOpacity style={styles.statusToggle}>
@@ -30,11 +31,14 @@ export default function MapScreen() {
                     <TouchableOpacity key={i} style={styles.requestCard}>
                         <View style={styles.requestHeader}>
                             <View style={styles.passengerAvatar}>
-                                <Text style={styles.avatarText}>👤</Text>
+                                <User color={theme.colors.textSecondary} size={20} />
                             </View>
                             <View style={styles.requestInfo}>
                                 <Text style={styles.requestAddress}>Av. Arequipa → Miraflores</Text>
-                                <Text style={styles.requestDistance}>📍 {i * 0.5} km de ti</Text>
+                                <View style={styles.distanceRow}>
+                                    <Navigation color={theme.colors.textSecondary} size={12} />
+                                    <Text style={styles.requestDistance}>{i * 0.5} km de ti</Text>
+                                </View>
                             </View>
                             <View style={styles.requestPrice}>
                                 <Text style={styles.priceAmount}>S/ {4 + i}.00</Text>
@@ -59,14 +63,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    mapText: {
-        fontSize: 64,
-        marginBottom: theme.spacing.md,
-    },
     mapLabel: {
         fontSize: 20,
         fontWeight: 'bold',
         color: theme.colors.textPrimary,
+        marginTop: theme.spacing.md,
     },
     mapSublabel: {
         fontSize: 14,
@@ -90,13 +91,7 @@ const styles = StyleSheet.create({
     statusIndicator: {
         flexDirection: 'row',
         alignItems: 'center',
-    },
-    statusDot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: theme.colors.success,
-        marginRight: theme.spacing.sm,
+        gap: 8,
     },
     statusText: {
         color: theme.colors.textPrimary,
@@ -149,9 +144,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    avatarText: {
-        fontSize: 20,
-    },
     requestInfo: {
         flex: 1,
         marginLeft: theme.spacing.md,
@@ -161,10 +153,15 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         fontSize: 14,
     },
+    distanceRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        marginTop: 2,
+    },
     requestDistance: {
         color: theme.colors.textSecondary,
         fontSize: 12,
-        marginTop: 2,
     },
     requestPrice: {
         alignItems: 'flex-end',

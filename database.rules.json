@@ -1,0 +1,19 @@
+{
+    "rules": {
+        "drivers_location": {
+            "$driverId": {
+                ".read": true,
+                ".write": "auth != null && auth.uid === $driverId",
+                ".indexOn": [
+                    "g"
+                ]
+            }
+        },
+        "active_trips": {
+            "$tripId": {
+                ".read": "auth != null",
+                ".write": "auth != null"
+            }
+        }
+    }
+}

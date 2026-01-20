@@ -1,0 +1,25 @@
+{
+  "name": "tumoto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TuMoto - Aplicación de mototaxis en Perú",
+  "scripts": {
+    "driver": "pnpm --filter driver",
+    "passenger": "pnpm --filter passenger",
+    "admin": "pnpm --filter admin",
+    "functions": "pnpm --filter functions",
+    "build:packages": "pnpm --filter @tumoto/* build",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.3.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

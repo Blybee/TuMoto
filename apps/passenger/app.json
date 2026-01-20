@@ -1,0 +1,55 @@
+{
+    "expo": {
+        "name": "TuMoto",
+        "slug": "tumoto-passenger",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/icon.png",
+        "scheme": "tumoto",
+        "userInterfaceStyle": "dark",
+        "splash": {
+            "image": "./assets/splash.png",
+            "resizeMode": "contain",
+            "backgroundColor": "#0A1A0F"
+        },
+        "assetBundlePatterns": [
+            "**/*"
+        ],
+        "ios": {
+            "supportsTablet": false,
+            "bundleIdentifier": "pe.tumoto.passenger",
+            "infoPlist": {
+                "NSLocationWhenInUseUsageDescription": "TuMoto necesita tu ubicación para mostrarte conductores cercanos"
+            }
+        },
+        "android": {
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/adaptive-icon.png",
+                "backgroundColor": "#0A1A0F"
+            },
+            "package": "pe.tumoto.passenger",
+            "permissions": [
+                "ACCESS_FINE_LOCATION",
+                "ACCESS_COARSE_LOCATION"
+            ]
+        },
+        "web": {
+            "bundler": "metro",
+            "output": "static",
+            "favicon": "./assets/favicon.png"
+        },
+        "plugins": [
+            "expo-router",
+            "expo-font",
+            [
+                "expo-location",
+                {
+                    "locationAlwaysAndWhenInUsePermission": "TuMoto necesita tu ubicación para encontrar conductores."
+                }
+            ]
+        ],
+        "experiments": {
+            "typedRoutes": true
+        }
+    }
+}

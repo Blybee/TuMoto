@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ============ HELPER FUNCTIONS ============
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isActive == true;
+    }
+    
+    // ============ DRIVERS ============
+    
+    match /drivers/{driverId} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(driverId);
+      allow update: if isOwner(driverId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // ============ PASSENGERS ============
+    
+    match /passengers/{passengerId} {
+      allow read: if isOwner(passengerId) || isAdmin();
+      allow create: if isOwner(passengerId);
+      allow update: if isOwner(passengerId);
+      allow delete: if isAdmin();
+    }
+    
+    // ============ VERIFICATIONS ============
+    
+    match /verifications/{driverId} {
+      allow read: if isOwner(driverId) || isAdmin();
+      allow create: if isOwner(driverId);
+      allow update: if isOwner(driverId) || isAdmin();
+    }
+    
+    // ============ TRIP REQUESTS ============
+    
+    match /tripRequests/{tripId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+    
+    // ============ COMPLETED TRIPS ============
+    
+    match /completedTrips/{tripId} {
+      allow read: if isAuthenticated() && (
+        resource.data.driverId == request.auth.uid ||
+        resource.data.passengerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAdmin();
+    }
+    
+    // ============ COMMISSIONS ============
+    
+    match /dailyCommissions/{docId} {
+      allow read: if isAuthenticated() && (
+        resource.data.driverId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create, update: if isAdmin();
+    }
+    
+    // ============ COLLOQUIAL LOCATIONS ============
+    
+    match /colloquialLocations/{locationId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // ============ ADMINS ============
+    
+    match /admins/{adminId} {
+      allow read: if isOwner(adminId) || isAdmin();
+      allow write: if false; // Only through Cloud Functions
+    }
+  }
+}

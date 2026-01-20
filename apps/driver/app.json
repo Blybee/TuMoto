@@ -1,0 +1,64 @@
+{
+    "expo": {
+        "name": "TuMoto Driver",
+        "slug": "tumoto-driver",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/icon.png",
+        "scheme": "tumoto-driver",
+        "userInterfaceStyle": "dark",
+        "splash": {
+            "image": "./assets/splash.png",
+            "resizeMode": "contain",
+            "backgroundColor": "#0A1A0F"
+        },
+        "assetBundlePatterns": [
+            "**/*"
+        ],
+        "ios": {
+            "supportsTablet": false,
+            "bundleIdentifier": "pe.tumoto.driver",
+            "infoPlist": {
+                "NSLocationWhenInUseUsageDescription": "TuMoto necesita tu ubicación para mostrarte solicitudes cercanas",
+                "NSLocationAlwaysUsageDescription": "TuMoto necesita acceso a tu ubicación en segundo plano para rastrear viajes"
+            }
+        },
+        "android": {
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/adaptive-icon.png",
+                "backgroundColor": "#0A1A0F"
+            },
+            "package": "pe.tumoto.driver",
+            "permissions": [
+                "ACCESS_FINE_LOCATION",
+                "ACCESS_COARSE_LOCATION",
+                "ACCESS_BACKGROUND_LOCATION",
+                "CAMERA"
+            ]
+        },
+        "web": {
+            "bundler": "metro",
+            "output": "static",
+            "favicon": "./assets/favicon.png"
+        },
+        "plugins": [
+            "expo-router",
+            "expo-font",
+            [
+                "expo-location",
+                {
+                    "locationAlwaysAndWhenInUsePermission": "TuMoto necesita tu ubicación para operar."
+                }
+            ],
+            [
+                "expo-image-picker",
+                {
+                    "cameraPermission": "TuMoto necesita acceso a la cámara para tomar fotos de documentos"
+                }
+            ]
+        ],
+        "experiments": {
+            "typedRoutes": true
+        }
+    }
+}

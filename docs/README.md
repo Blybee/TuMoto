@@ -485,6 +485,23 @@ TuMoto/
 
 ---
 
+## 🚀 Ejecución de Aplicaciones
+
+pnpm admin dev
+
+pnpm driver start
+# O para una plataforma específica
+pnpm driver android
+pnpm driver ios
+pnpm driver web
+
+pnpm passenger start
+# O para una plataforma específica
+pnpm passenger android
+pnpm passenger ios
+pnpm passenger web
+---
+
 ## 📚 Documentación Adicional
 
 - [Plan de Implementación por Fases](./IMPLEMENTATION_PLAN.md)
